@@ -34,7 +34,7 @@ updated_at: 2026-12-22
 | 外部依赖 | 无 | 不新增依赖；复用 `lucide-react`、`Button`、Tailwind | 非目标 |
 | 配置 | 无 | 无构建、环境变量、灰度开关变更 | 非目标 |
 | i18n | `src/i18n.ts` | zh/en 同步新增 4 个 `menu.*` 文案键 | R4、R6 |
-| E2E | `e2e/menu-in-stock-filter.spec.ts`（新增） | 覆盖 REQ-001~REQ-008 与 NFR-001 | 成功标准、R1-R8 |
+| E2E | `e2e/menu-in-stock-filter.spec.ts`（新增） | 覆盖 REQ-001~REQ-008 与 NFR-001/NFR-002 | 成功标准、R1-R8 |
 | 设计文档 | `docs/design/spec.md`、`docs/design/task.md` | 本技术设计与任务拆分 | 全部 |
 
 ## 1.2 关键决策
@@ -190,10 +190,11 @@ updated_at: 2026-12-22
 | 售罄拦截不削弱 | E2E：关闭筛选后 `p8` 卡片内「今日售罄」可见，加号 `toBeDisabled` | REQ-006 / R8 |
 | 动态售罄 | E2E：开启筛选 → 打开演示控制台把 `p7` 标记售罄 → 关闭控制台后 `p7` 标题消失 | REQ-007 / R2、边界 |
 | 会话状态重置 | E2E：开启筛选 → 切到订单 → 返回点餐，开关为 `false` | REQ-008 / R7 |
-| 英文与老人模式 | E2E：切英文后开关名为 `In stock only`；390x844 + 老人模式下开关可见、可点击、高度 ≥ 44px | NFR-001 / R6 |
+| 英文文案 | E2E：切换英文后开关名为 `In stock only`，开启并搜索后空态显示英文标题/说明 | NFR-001 / R6 |
+| 老人模式触控 | E2E：390x844 + 老人模式下开关可见、可点击，`expect.poll` 断言高度 ≥ 44px | NFR-002 / R6 |
 | 静态与构建 | `npm run lint`、`npm run build`、`npx tsc -b --noEmit` | 全部 |
 | 回归 | `npx playwright test` 全量（禁止 `playwright install`） | 成功标准 |
 
-**E2E 文件与命名**：新增 `e2e/menu-in-stock-filter.spec.ts`，`test.describe('菜单页仅看有货筛选 - E2E 验收测试')`；用例名以 `REQ-00x` / `NFR-001` 前缀，单用例只验证一个验收点。导航步骤收敛为 `enterMenu(page)` 辅助函数，优先 `getByRole`，售罄加号使用 `article` 语义兜底并注释原因。数据准备仅依赖初始内存态（`soldOut=['p8']`），每个用例独立、可乱序执行。
+**E2E 文件与命名**：新增 `e2e/menu-in-stock-filter.spec.ts`，`test.describe('菜单页仅看有货筛选 - E2E 验收测试')`；用例名以 `REQ-00x` / `NFR-00x` 前缀，单用例只验证一个验收点。导航步骤收敛为 `enterMenu(page)` 辅助函数，优先 `getByRole`，售罄加号使用 `article` 语义兜底并注释原因。数据准备仅依赖初始内存态（`soldOut=['p8']`），每个用例独立、可乱序执行。NFR-002 的高度断言受全局 250ms 过渡影响，使用 `expect.poll` 等待稳定值，不用固定 `waitForTimeout`。
 
 **验证通过标准**：`npm run lint` 零警告；`npm run build` 成功；`npx playwright test` 全量通过（含既有 `super-spicy.spec.ts`、`view-routing.spec.ts` 与新增 spec）。报告输出到默认 `playwright-report/`，PASS/FAIL 以 `list` 终端输出为准。

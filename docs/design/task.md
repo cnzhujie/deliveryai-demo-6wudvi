@@ -24,7 +24,7 @@ updated_at: 2026-12-22
 - [ ] 2.2 在 `MenuView` 新增 `const [onlyInStock, setOnlyInStock] = useState(false)`，并把 `matchStock` 并入 `visible` 过滤；依赖数组补齐 `onlyInStock`、`soldOut`、`t`。
 - [ ] 2.3 在 sticky 区分类横向滚动行末位新增 `role="switch"` + `aria-checked` 的开关按钮，分类滚动区使用 `min-w-0 flex-1 overflow-x-auto`，开关 `shrink-0 whitespace-nowrap`，复用 `Button size="sm"` 并加 `rounded-full px-4`，样式只用 Tailwind 与现有 `Button` 变体。
 - [ ] 2.4 在商品网格位置新增筛选空态：仅 `onlyInStock && visible.length === 0` 时渲染 `role="status"` 的 `<section>`，包含标题、说明与「查看全部菜品」按钮；按钮只关闭筛选，不使用 `<article>`。
-- [ ] 2.5 新增 `e2e/menu-in-stock-filter.spec.ts`：实现 `enterMenu(page)` 辅助函数，按设计 §6 落地 REQ-001~REQ-008 与 NFR-001，优先 `getByRole`，售罄加号用 `article` 语义兜底并注释。
+- [ ] 2.5 新增 `e2e/menu-in-stock-filter.spec.ts`：实现 `enterMenu(page)` 辅助函数，按设计 §6 落地 REQ-001~REQ-008 与 NFR-001/NFR-002，优先 `getByRole`，售罄加号用 `article` 语义兜底并注释。
 - [ ] 2.6 自审默认关闭路径：未开启时过滤结果、商品 `<article>` 数量顺序、搜索无结果空白行为与改动前一致；关闭筛选后 `p8` 仍显示「今日售罄」且加号禁用。
 
 ## 3. 验证与收尾
