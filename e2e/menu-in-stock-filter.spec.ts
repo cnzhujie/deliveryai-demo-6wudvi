@@ -90,6 +90,22 @@ test.describe('菜单页仅看有货筛选 - E2E 验收测试', () => {
     await expect(dishCard(page, '山野菌菇拼盘')).toBeVisible()
   })
 
+  test('REQ-009: 开启筛选只影响菜单列表，不影响已加入购物车的菜品', async ({ page }) => {
+    await enterMenu(page)
+    // 先加入一道有货菜品，再通过演示控制台把它标记售罄，验证筛选与售罄都不改动购物车
+    await dishCard(page, '田园蔬菜拼盘').getByRole('button').last().click()
+    await page.getByRole('button', { name: '加入本桌购物车' }).click()
+    await page.getByRole('button', { name: '演示控制台' }).click()
+    await page.getByRole('button', { name: '田园蔬菜拼盘' }).click()
+    await page.getByRole('button', { name: '完成设置' }).click()
+    await onlyInStockSwitch(page).click()
+    await expect(dishCard(page, '田园蔬菜拼盘')).toHaveCount(0)
+    // 桌面视口下右侧购物车面板（aside）仍保留该菜品：筛选只收窄列表展示
+    const cartSidebar = page.locator('aside')
+    await expect(cartSidebar.getByRole('heading', { name: '本桌购物车' })).toBeVisible()
+    await expect(cartSidebar.getByText('田园蔬菜拼盘')).toBeVisible()
+  })
+
   test('NFR-001: 英文界面下开关与空态文案为英文', async ({ page }) => {
     await enterMenu(page)
     await page.getByRole('button', { name: '切换语言' }).click()
