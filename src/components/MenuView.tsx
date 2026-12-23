@@ -17,6 +17,7 @@ export function MenuView({ diners, soldOut, onAdd }: MenuViewProps) {
   const { t } = useTranslation()
   const [category, setCategory] = useState('menu.cat.recommend')
   const [search, setSearch] = useState('')
+  const [onlyInStock, setOnlyInStock] = useState(false)
   const [selected, setSelected] = useState<Product | null>(null)
   const [portion, setPortion] = useState('menu.option.full')
   const [flavor, setFlavor] = useState('')
@@ -46,8 +47,9 @@ export function MenuView({ diners, soldOut, onAdd }: MenuViewProps) {
     const productName = t(product.name)
     const productDesc = t(product.description)
     const matchSearch = productName.includes(search) || productDesc.includes(search)
-    return matchCategory && matchSearch
-  }), [category, search, t])
+    const matchStock = !onlyInStock || !soldOut.includes(product.id)
+    return matchCategory && matchSearch && matchStock
+  }), [category, search, onlyInStock, soldOut, t])
 
   const openSpec = (product: Product) => {
     setSelected(product)
@@ -80,28 +82,52 @@ export function MenuView({ diners, soldOut, onAdd }: MenuViewProps) {
 
       <div className="sticky top-24 z-20 -mx-4 mt-5 bg-rice-100/95 px-4 pb-3 backdrop-blur lg:mx-0 lg:px-0">
         <div className="relative"><Search className="absolute left-4 top-1/2 -translate-y-1/2 text-charcoal-500" size={18} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t('menu.search_placeholder')} className="h-12 w-full rounded-2xl border border-charcoal-900/5 bg-white pl-11 pr-4 text-sm shadow-sm outline-none transition focus:border-chili-500/30 focus:ring-4 focus:ring-chili-50" /></div>
-        <div className="scrollbar-none mt-3 flex gap-2 overflow-x-auto pb-1">
-          {categories.map((item) => <button key={item} onClick={() => setCategory(item)} className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition ${category === item ? 'bg-chili-500 text-white shadow-md' : 'bg-white text-charcoal-500 hover:text-chili-500'}`}>{t(item)}</button>)}
+        <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+          <div className="scrollbar-none flex min-w-0 gap-2 overflow-x-auto pb-1">
+            {categories.map((item) => <button key={item} onClick={() => setCategory(item)} className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition ${category === item ? 'bg-chili-500 text-white shadow-md' : 'bg-white text-charcoal-500 hover:text-chili-500'}`}>{t(item)}</button>)}
+          </div>
+          <Button
+            type="button"
+            role="switch"
+            aria-checked={onlyInStock}
+            variant={onlyInStock ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => setOnlyInStock((value) => !value)}
+            className="shrink-0 whitespace-nowrap rounded-full px-4"
+          >
+            <span aria-hidden="true" className={`flex h-4 w-7 shrink-0 items-center rounded-full p-0.5 transition ${onlyInStock ? 'justify-end bg-white/30' : 'justify-start bg-charcoal-900/10'}`}>
+              <span className="h-3 w-3 rounded-full bg-white shadow-sm" />
+            </span>
+            {t('menu.only_in_stock')}
+          </Button>
         </div>
       </div>
 
-      <div className="mt-3 grid gap-4 sm:grid-cols-2">
-        {visible.map((product, index) => {
-          const unavailable = soldOut.includes(product.id)
-          return (
-            <article key={product.id} className="group animate-rise overflow-hidden rounded-3xl border border-charcoal-900/5 bg-white shadow-card transition hover:-translate-y-1" style={{ animationDelay: `${index * 40}ms` }}>
-              <div className="relative h-40 overflow-hidden">
-                <img src={product.image} alt={t(product.name)} className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 ${unavailable ? 'grayscale' : ''}`} />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/45 to-transparent" />
-                {product.badge && <span className="absolute left-3 top-3 rounded-full bg-amber-400 px-3 py-1 text-xs font-extrabold text-charcoal-900">{t(product.badge)}</span>}
-                {unavailable && <span className="absolute inset-0 flex items-center justify-center bg-white/55 text-lg font-extrabold text-charcoal-900 backdrop-blur-sm">{t('menu.sold_out')}</span>}
-                {product.orderedCount && <span className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-xs font-bold text-chili-600"><Check size={13} />{t('menu.ordered_table', { count: product.orderedCount })}</span>}
-              </div>
-              <div className="p-4"><div className="flex items-start justify-between gap-3"><div><h3 className="font-extrabold text-charcoal-900">{t(product.name)}</h3><p className="mt-1 line-clamp-1 text-xs text-charcoal-500">{t(product.description)}</p></div><Button size="icon" disabled={unavailable} onClick={() => openSpec(product)} className="h-10 w-10 shrink-0 rounded-full"><Plus size={18} /></Button></div><p className="mt-4 text-xl font-extrabold text-chili-500">{money(product.price)} <small className="text-xs font-medium text-charcoal-500">{t('menu.from')}</small></p></div>
-            </article>
-          )
-        })}
-      </div>
+      {onlyInStock && visible.length === 0 ? (
+        <section role="status" className="mt-3 rounded-3xl border border-charcoal-900/5 bg-white p-8 text-center shadow-card">
+          <h2 className="text-lg font-extrabold text-charcoal-900">{t('menu.empty_filtered_title')}</h2>
+          <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-charcoal-500">{t('menu.empty_filtered_desc')}</p>
+          <Button type="button" variant="outline" className="mt-5 rounded-full" onClick={() => setOnlyInStock(false)}>{t('menu.show_all_dishes')}</Button>
+        </section>
+      ) : (
+        <div className="mt-3 grid gap-4 sm:grid-cols-2">
+          {visible.map((product, index) => {
+            const unavailable = soldOut.includes(product.id)
+            return (
+              <article key={product.id} className="group animate-rise overflow-hidden rounded-3xl border border-charcoal-900/5 bg-white shadow-card transition hover:-translate-y-1" style={{ animationDelay: `${index * 40}ms` }}>
+                <div className="relative h-40 overflow-hidden">
+                  <img src={product.image} alt={t(product.name)} className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 ${unavailable ? 'grayscale' : ''}`} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/45 to-transparent" />
+                  {product.badge && <span className="absolute left-3 top-3 rounded-full bg-amber-400 px-3 py-1 text-xs font-extrabold text-charcoal-900">{t(product.badge)}</span>}
+                  {unavailable && <span className="absolute inset-0 flex items-center justify-center bg-white/55 text-lg font-extrabold text-charcoal-900 backdrop-blur-sm">{t('menu.sold_out')}</span>}
+                  {product.orderedCount && <span className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-xs font-bold text-chili-600"><Check size={13} />{t('menu.ordered_table', { count: product.orderedCount })}</span>}
+                </div>
+                <div className="p-4"><div className="flex items-start justify-between gap-3"><div><h3 className="font-extrabold text-charcoal-900">{t(product.name)}</h3><p className="mt-1 line-clamp-1 text-xs text-charcoal-500">{t(product.description)}</p></div><Button size="icon" disabled={unavailable} onClick={() => openSpec(product)} className="h-10 w-10 shrink-0 rounded-full"><Plus size={18} /></Button></div><p className="mt-4 text-xl font-extrabold text-chili-500">{money(product.price)} <small className="text-xs font-medium text-charcoal-500">{t('menu.from')}</small></p></div>
+              </article>
+            )
+          })}
+        </div>
+      )}
 
       <Dialog open={!!selected} onOpenChange={(open) => { if (!open) { setSelected(null); setShowRiskWarning(false) } }}>
         <DialogContent title={selected ? t(selected.name) : ''}>
