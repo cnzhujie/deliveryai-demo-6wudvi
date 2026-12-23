@@ -23,7 +23,7 @@ updated_at: 2026-12-22
 - [x] 2.1 在 `src/i18n.ts` 的 zh/en `menu` 分组同步新增 `only_in_stock`、`empty_filtered_title`、`empty_filtered_desc`、`show_all_dishes` 四个键，文案与设计 §2.10 一致。
 - [x] 2.2 在 `MenuView` 新增 `const [onlyInStock, setOnlyInStock] = useState(false)`，并把 `matchStock` 并入 `visible` 过滤；依赖数组补齐 `onlyInStock`、`soldOut`、`t`。
 - [x] 2.3 在 sticky 区分类横向滚动行末位新增 `role="switch"` + `aria-checked` 的开关按钮，分类滚动区使用 `min-w-0 flex-1 overflow-x-auto`，开关 `shrink-0 whitespace-nowrap`，复用 `Button size="sm"` 并加 `rounded-full px-4`，样式只用 Tailwind 与现有 `Button` 变体。
-  - 实现说明：分类行与开关改用 `grid grid-cols-[minmax(0,1fr)_auto]` 承载同一布局（滚动区仍为 `min-w-0 overflow-x-auto`，开关 `shrink-0`），原因是 flex 版本在 390/320px 下会把开关挤出视口（祖先 grid item 的 min-content 被滚动区内容宽度撑开）；grid 方案在 320/390/768/1024/1280/1600 下开关均完整落在视口内且页面无横向溢出。
+  - 实现说明：分类行与开关改用 `grid grid-cols-[minmax(0,1fr)_auto]` 承载同一布局（滚动区仍为 `min-w-0 overflow-x-auto`，开关 `shrink-0`），原因是 flex 版本在 390/320px 下会把开关挤出视口（祖先 grid item 的 min-content 被滚动区内容宽度撑开）；grid 方案下开关在 320/390/768/1024/1280/1600 均完整落在视口内，390px 页面无横向溢出（320px 与老人模式的剩余溢出由顶栏语言按钮造成，属既有问题，不在本次范围）。
 - [x] 2.4 在商品网格位置新增筛选空态：仅 `onlyInStock && visible.length === 0` 时渲染 `role="status"` 的 `<section>`，包含标题、说明与「查看全部菜品」按钮；按钮只关闭筛选，不使用 `<article>`。
 - [x] 2.5 新增 `e2e/menu-in-stock-filter.spec.ts`：实现 `enterMenu(page)` 辅助函数，按设计 §6 落地 REQ-001~REQ-008 与 NFR-001/NFR-002，优先 `getByRole`，售罄加号用 `article` 语义兜底并注释。
 - [x] 2.5.1 新增 `tests/unit/menu-i18n-keys.test.ts`：使用 Node 内置 `node:test`（零新增依赖）校验 4 个 `menu.*` 文案在 zh/en 同步存在且与设计一致；过滤/空态行为由 Playwright E2E 覆盖。
