@@ -1,0 +1,210 @@
+{
+  "scan_id": "d430df8f-e830-48a2-b537-25bf42245fcd",
+  "batch_id": "afr-batch-30b468ed7e4e40dbc89b343aef697c27",
+  "repository_id": "repo-yf2cqonvnkd18h4spiqn",
+  "requested_ref": "main",
+  "commit_sha": "d6503c3f6a572a312b634b1b397f912cd04eebc9",
+  "evaluated_at": "2026-12-25T21:00:00+08:00",
+  "skill": {
+    "id": "afr-repository",
+    "version": "0.4.8",
+    "required_id": "builtin:skill:afr-repository",
+    "package_checksum": "sha256:29736f8139e85d33ac2c43b2e990247826b30a68fc14ddd35f860c7cb4dc08b3",
+    "package_backup": ".agentnative/skills/afr-repository/"
+  },
+  "catalog": {
+    "path": "references/agent-ready-v0.1.yaml",
+    "version": "0.2",
+    "revision": 627,
+    "file_sha256": "d3bb177a2a6ce8af475dee88806265889f2fad3fb9a0adcf284cb78a3b16999a",
+    "check_count": 77,
+    "criterion_count": 164,
+    "todo_criterion_count": 25,
+    "whole_todo_check_count": 6
+  },
+  "business_config": {
+    "path": ".agentnative/config/repository-maturity.yaml",
+    "present": false,
+    "selection_strategy": "inherit (default; config absent at frozen SHA)",
+    "selection_digest": "82ea7d21c2a68d75ee0a62422d4b5dc0536af4aa37a857dd62cb142a903a8c25"
+  },
+  "digests": {
+    "checklist_checksum": "66acd1130bbb5150cd5ce4a9850e5ce47be893f1bca6dabb6002b27d9fc428d2",
+    "applicability_digest": "8b87ec40741aee4d95a5c9ccfa0b91231cf99e04fab0b871b1b96aad95745395",
+    "assessment_object_digest": "758c9078153b8352f238ae3e080d157f9d2f459e61b7ebb2b6c0b188f5fb4c1a",
+    "binding_digest": "5889924c7d75b6666c2a19e58bf3273b8045e3df6ecd23a2057ea29404c8b189",
+    "canonicalization_version": 1,
+    "schema_version": 2
+  },
+  "grading": {
+    "policy": "draft v0.2 revision627 §2.3 升级策略",
+    "aggregation": "per_level_check_count",
+    "threshold": "5*Passed >= 4*Applicable; all required checks passed; continuous L2->L3->L4",
+    "level": "L1",
+    "levels": [
+      {
+        "Level": "L2",
+        "Name": "代码化",
+        "Status": "gaps_found",
+        "ApplicableTotal": 24,
+        "Passed": 5,
+        "ExcludedWholeTodo": 5,
+        "Failed": 19,
+        "Unknown": 0,
+        "RequiredTotal": 7,
+        "RequiredPassed": 2,
+        "Eligible": false,
+        "RequiredUnmetCheckIds": [
+          "L2-REQ-MANAGED-001",
+          "L2-DESIGN-ARCH-001",
+          "L2-DESIGN-DECISION-001",
+          "L2-DESIGN-API-001",
+          "L2-CODE-ENV-001"
+        ],
+        "UnmetCheckIds": [
+          "L2-REQ-MANAGED-001",
+          "L2-DESIGN-ARCH-001",
+          "L2-DESIGN-DECISION-001",
+          "L2-DESIGN-OWNER-001",
+          "L2-DESIGN-RULES-001",
+          "L2-DESIGN-API-001",
+          "L2-CODE-ENV-001",
+          "L2-CODE-ENV-003",
+          "L2-CODE-STATIC-001",
+          "L2-CODE-STATIC-002",
+          "L2-CODE-MERGE-001",
+          "L2-TEST-EFFECT-001",
+          "L2-TEST-EFFECT-002",
+          "L2-TEST-EFFECT-003",
+          "L2-RELEASE-AUTO-002",
+          "L2-RELEASE-AUTO-003",
+          "L2-RELEASE-GRAY-001",
+          "L2-RELEASE-GRAY-003",
+          "L2-OPS-OBS-001"
+        ],
+        "ThresholdRule": "5*P >= 4*N (per-check) and all required checks passed; L2->L3->L4 continuous"
+      },
+      {
+        "Level": "L3",
+        "Name": "标准化",
+        "Status": "gaps_found",
+        "ApplicableTotal": 37,
+        "Passed": 1,
+        "ExcludedWholeTodo": 1,
+        "Failed": 33,
+        "Unknown": 3,
+        "RequiredTotal": 0,
+        "RequiredPassed": 0,
+        "Eligible": false,
+        "RequiredUnmetCheckIds": [],
+        "UnmetCheckIds": [
+          "L3-BASE-CONTEXT-001",
+          "L3-BASE-CONTEXT-002",
+          "L3-BASE-SKILL-001",
+          "L3-BASE-BOUNDARY-001",
+          "L3-REQ-MANAGED-001",
+          "L3-REQ-MANAGED-002",
+          "L3-REQ-ACCEPTANCE-001",
+          "L3-DESIGN-API-001",
+          "L3-DESIGN-API-002",
+          "L3-DESIGN-API-003",
+          "L3-CODE-ENV-001",
+          "L3-CODE-ENV-002",
+          "L3-CODE-STATIC-001",
+          "L3-CODE-STATIC-002",
+          "L3-CODE-STATIC-003",
+          "L3-CODE-STATIC-004",
+          "L3-CODE-STATIC-005",
+          "L3-CODE-MERGE-001",
+          "L3-CODE-MERGE-002",
+          "L3-CODE-MERGE-003",
+          "L3-TEST-EFFECT-001",
+          "L3-TEST-EFFECT-002",
+          "L3-TEST-EFFECT-003",
+          "L3-TEST-EFFECT-004",
+          "L3-TEST-EFFECT-005",
+          "L3-TEST-EXEC-001",
+          "L3-RELEASE-AUTO-001",
+          "L3-RELEASE-AUTO-002",
+          "L3-OPS-OBS-001",
+          "L3-OPS-OBS-002",
+          "L3-OPS-OBS-003",
+          "L3-OPS-OBS-004",
+          "L3-OPS-OBS-005",
+          "L3-OPS-OBS-006",
+          "L3-OPS-INCIDENT-001",
+          "L3-OPS-FEEDBACK-001"
+        ],
+        "ThresholdRule": "5*P >= 4*N (per-check) and all required checks passed; L2->L3->L4 continuous"
+      },
+      {
+        "Level": "L4",
+        "Name": "闭环优化",
+        "Status": "gaps_found",
+        "ApplicableTotal": 10,
+        "Passed": 0,
+        "ExcludedWholeTodo": 0,
+        "Failed": 9,
+        "Unknown": 1,
+        "RequiredTotal": 0,
+        "RequiredPassed": 0,
+        "Eligible": false,
+        "RequiredUnmetCheckIds": [],
+        "UnmetCheckIds": [
+          "L4-CODE-ENV-001",
+          "L4-CODE-ENV-002",
+          "L4-CODE-ENV-003",
+          "L4-CODE-STATIC-001",
+          "L4-CODE-STATIC-002",
+          "L4-CODE-STATIC-003",
+          "L4-CODE-STATIC-004",
+          "L4-TEST-EFFECT-001",
+          "L4-OPS-FEEDBACK-001",
+          "L4-OPS-FEEDBACK-002"
+        ],
+        "ThresholdRule": "5*P >= 4*N (per-check) and all required checks passed; L2->L3->L4 continuous"
+      }
+    ]
+  },
+  "verification_execution": {
+    "status": "not_run",
+    "methods_used": [
+      "rule_static",
+      "ai_static"
+    ],
+    "limitations": [
+      "平台 Scan 默认只读静态取证，未运行仓库 setup/build/lint/test/e2e（任务约束）；配置或文档中的命令不视为已实跑，相关动态细则记 unknown。",
+      "未做 GitHub 分支保护、必需检查、机器人 Review、告警/看板等平台只读查询，对应平台细则记 unknown，不计为仓库失败。",
+      "L4 近 90 天运行/检测数据缺失，相关数据细则记 unknown，不以静态配置替代。",
+      "密钥检测为冻结 SHA 跟踪文本文件的静态特征扫描（排除锁文件与图片资源），非动态机密扫描。"
+    ],
+    "records": [
+      {
+        "name": "catalog_checksum_verify",
+        "status": "succeeded",
+        "reason": "references/agent-ready-v0.1.yaml sha256=d3bb177a...16999a 与 source-baseline.json 一致（77 项/164 细则/25 todo/6 整项todo）"
+      },
+      {
+        "name": "repository_setup_build_test",
+        "status": "not_run",
+        "reason": "按平台 Scan 约束未执行 setup/build/lint/test/e2e"
+      },
+      {
+        "name": "github_platform_protection_query",
+        "status": "not_run",
+        "reason": "本轮未授权/未执行平台只读查询，相关细则 unknown"
+      },
+      {
+        "name": "secret_static_scan",
+        "status": "succeeded",
+        "reason": "冻结 SHA 跟踪文本文件特征扫描未发现明文密钥"
+      }
+    ]
+  },
+  "report_branch": "docs/afr/20261225-d430df8fe830",
+  "notes": [
+    "冻结基线 SHA 与实际 checkout HEAD 一致；工作树干净。",
+    "冻结 SHA 无历史 .agentnative/reports 报告，也无根目录 AFR.md，本次为全新机器生成区。",
+    "未运行 setup/build/test；平台查询未执行；L4 90 天数据缺失，详见 verification.limitations。"
+  ]
+}

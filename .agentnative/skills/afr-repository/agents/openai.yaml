@@ -1,0 +1,4 @@
+interface:
+  display_name: "AFR 仓库检测与治理"
+  short_description: "使用包内完整目录与业务配置逐细则取证，维护 AFR.md"
+  default_prompt: "使用 $afr-repository 按包内完整成熟度目录和业务配置，在目标提交逐细则取证。已核实不满足记 failed，缺证记 unknown 并继续；按现有规则定级，口径不明保留 pending_rules。从同一份事实生成报告并核对基线和评分。平台 Scan 读取本轮 afr-scan-input.json 附件，生成结果文件，用 deliveryai afr submit 提交，并分别说明接纳回执和报告分支推送情况。"

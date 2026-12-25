@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "skill": "afr-repository",
+  "version": "0.4.8",
+  "workflow_reference": {
+    "repository": "iaasng/agent-friendly-repo-kit",
+    "revision": "33933177eecf7e281f5145ce3134ea543af00894",
+    "version": "1.4.0",
+    "path": "skills/agent-friendly-repo/references/assessment.md",
+    "purpose": "Evidence and report verification procedures; not the platform catalog or grading policy"
+  },
+  "verified_on": "2026-12-04",
+  "sources": [
+    {
+      "title": "Agent-Friendly Repo仓库研发成熟度标准 v0.2 草案",
+      "url": "https://bytedance.larkoffice.com/wiki/ZfLawXw7uiKmQskNr6wccjEonUb",
+      "document_id": "Nqi5dE3I7o0hUxxIDxCcDXben0h",
+      "revision_id": 627,
+      "verified_on": "2026-12-04",
+      "content_format": "markdown",
+      "content_sha256": "9efb9f07c3c7b4d9e8071fe977b8f3d4c28799ea678a13d93883d8fa298feeea"
+    },
+    {
+      "title": "通用计算业务仓库成熟度检测报告",
+      "url": "https://bytedance.larkoffice.com/wiki/H6I9w3utbiW3oikSaDucQFOAnyh",
+      "document_id": "PpITdM0D6oWSP2xmODPccjvinKf",
+      "revision_id": 612,
+      "verified_on": "2026-11-30",
+      "content_format": "markdown",
+      "content_sha256": "f91e6ae15bd6e17865b48796f08db973bed21fc28c9ec921dd7fa4cff4d5a78b"
+    },
+    {
+      "title": "iaasng/yoda 3.45.0.dev 仓库成熟度 L2 检测报告",
+      "url": "https://bytedance.larkoffice.com/docx/B3m4dELNno56YsxcAczcjmoanqb",
+      "document_id": "B3m4dELNno56YsxcAczcjmoanqb",
+      "revision_id": 43,
+      "verified_on": "2026-12-04",
+      "content_format": "markdown",
+      "content_sha256": "376581e71f98ef8d7404dc451551d216e9c896d0867faf9f2372c5b5f6d64460",
+      "purpose": "Practice reference only; not a scoring or checklist source"
+    }
+  ],
+  "catalog": {
+    "bundled_path": "references/agent-ready-v0.1.yaml",
+    "file_sha256": "d3bb177a2a6ce8af475dee88806265889f2fad3fb9a0adcf284cb78a3b16999a",
+    "file_size_bytes": 75710,
+    "catalog_schema_version": 1,
+    "catalog_version": "0.2",
+    "check_count": 77,
+    "criterion_count": 164,
+    "todo_criterion_count": 25,
+    "document_check_count": 6,
+    "verified_on": "2026-12-04"
+  },
+  "grading_policy": {
+    "source_revision_id": 627,
+    "source_section": "2.3 升级策略",
+    "confirmed_on": "2026-12-04",
+    "aggregation": "per_level_check_count",
+    "pass_threshold": 0.8,
+    "required_checks_must_pass": true,
+    "continuous_levels": ["L2", "L3", "L4"],
+    "dimension_aggregation": "statistics_only",
+    "catalog_criteria_alignment": "aligned_revision627"
+  },
+  "business_configuration_path": ".agentnative/config/repository-maturity.yaml",
+  "standalone": true,
+  "execution": "Agent reads the verified bundled catalog or its matching platform snapshot and verifies evidence with authorized host capabilities"
+}

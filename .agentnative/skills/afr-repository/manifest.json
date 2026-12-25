@@ -1,0 +1,10 @@
+{
+  "name": "afr-repository",
+  "version": "0.4.8",
+  "description": "使用包内完整仓库成熟度检测目录和业务优先配置逐细则取证、更新 AFR.md、受控修复与复扫，支持本地及外部独立使用。用于 AFR 诊断、成熟度评估和规范治理；不用于普通业务开发或部署。",
+  "afr": {
+    "kind": "repository_readiness_report",
+    "schema_version": 2,
+    "catalog_sha256": "d3bb177a2a6ce8af475dee88806265889f2fad3fb9a0adcf284cb78a3b16999a"
+  }
+}
