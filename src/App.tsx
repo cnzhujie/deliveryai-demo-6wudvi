@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useState } from 'react'
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import i18next from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { ClipboardList, ConciergeBell, LayoutDashboard, Menu as MenuIcon, ShoppingBasket } from 'lucide-react'
@@ -15,7 +15,9 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { useElderlyMode } from '@/hooks/useElderlyMode'
 import { initialViewFromHash, useViewRoute } from '@/hooks/useViewRoute'
-import { orderReducer, initialState } from '@/state/orderReducer'
+import { loggingOrderReducer, initialState } from '@/state/orderLogReducer'
+import { systemLogger } from '@/lib/businessLog'
+import { beginTrace } from '@/lib/trace'
 import { products } from '@/data/menu'
 import { money } from '@/lib/utils'
 import type { AppState, ViewName } from '@/types'
@@ -48,7 +50,7 @@ function createInitialState(): AppState {
 
 export default function App() {
   const { t, i18n } = useTranslation()
-  const [state, dispatch] = useReducer(orderReducer, undefined, createInitialState)
+  const [state, dispatch] = useReducer(loggingOrderReducer, undefined, createInitialState)
   const { enabled: elderly, toggle: toggleElderly } = useElderlyMode()
   const [serviceOpen, setServiceOpen] = useState(false)
   const [consoleOpen, setConsoleOpen] = useState(false)
@@ -61,6 +63,27 @@ export default function App() {
   const navigate = useCallback((view: ViewName) => dispatch({ type: 'SET_VIEW', view }), [])
   useViewRoute(state.view, { onNavigate: navigate, canView })
 
+  // 会话启动：记录进入方式（普通首页 / 深链接预置桌台 / 预览态）。
+  // 深链接与预览态直接带桌台进入，补开一条履约 trace 以串联后续业务日志。
+  const startupRef = useRef(false)
+  useEffect(() => {
+    if (startupRef.current) return
+    startupRef.current = true
+    const params = new URLSearchParams(window.location.search)
+    const entry = params.get('preview') === 'menu' ? 'preview' : initialViewFromHash() ? 'deeplink' : 'home'
+    if (state.table) beginTrace()
+    systemLogger.info('app_started', {
+      entry,
+      view: state.view,
+      hasTable: !!state.table,
+      table: state.table,
+      language: i18n.language,
+      href: window.location.hash || undefined,
+    })
+  // 仅在首次挂载记录一次启动事件
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   useEffect(() => {
     document.documentElement.lang = i18n.language === 'zh' ? 'zh-CN' : 'en'
     document.title = t('common.title')
@@ -68,8 +91,9 @@ export default function App() {
     if (metaDesc) metaDesc.setAttribute('content', t('common.meta_desc'))
     try {
       localStorage.setItem('i18nextLng', i18n.language)
-    } catch {
-      // localStorage 不可用时降级为内存态，不报错不阻塞
+    } catch (error) {
+      // localStorage 不可用时降级为内存态，不阻塞，但记录 warn 便于排查语言偏好未持久化
+      systemLogger.warn('language_persist_failed', { language: i18n.language, error })
     }
   }, [i18n.language, t])
 

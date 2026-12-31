@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { systemLogger } from '@/lib/businessLog'
 
 const STORAGE_KEY = 'elderly-mode'
 
@@ -23,8 +24,9 @@ export function useElderlyMode() {
       const next = !prev
       try {
         localStorage.setItem(STORAGE_KEY, next ? 'true' : 'false')
-      } catch {
-        // localStorage 不可用时降级为内存态，不报错
+      } catch (error) {
+        // localStorage 不可用时降级为内存态，不阻塞，但记录 warn 便于排查偏好未持久化
+        systemLogger.warn('elderly_mode_persist_failed', { enabled: next, error })
       }
       return next
     })
@@ -38,8 +40,9 @@ function getInitialElderlyMode(): boolean {
     const stored = localStorage.getItem(STORAGE_KEY)
     if (stored === 'true') return true
     if (stored === 'false') return false
-  } catch {
-    // localStorage 不可用时降级为默认关闭
+  } catch (error) {
+    // localStorage 不可用时降级为默认关闭；记录一次便于发现存储受限环境
+    systemLogger.warn('elderly_mode_read_failed', { error })
   }
   return false
 }

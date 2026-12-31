@@ -22,7 +22,11 @@ src/
 ├── types.ts               # AppState / AppAction / Product / CartItem / OrderItem / ServiceRequest
 ├── i18n.ts                # i18next 初始化 + zh/en 资源
 ├── index.css              # 基础样式、老人模式、过渡、自定义 utilities
-├── state/orderReducer.ts  # 订单/购物车/服务/售罄/支付 reducer
+├── state/orderReducer.ts  # 订单/购物车/服务/售罄/支付 reducer（纯函数，唯一状态真源）
+├── state/orderLogReducer.ts # 包装 orderReducer 的结构化日志 reducer：关键操作 info、被拒/异常路径 warn
+├── lib/logger.ts        # 零依赖结构化日志：time/level/module/event/traceId + 上下文脱敏与级别过滤
+├── lib/trace.ts         # 履约会话 traceId（绑桌开新会话、重置换新），串联整条业务链路
+├── lib/businessLog.ts   # 业务模块 logger（order/routing/payment/system）与埋点上下文约定
 ├── data/menu.ts           # 菜品/分类/桌台静态数据
 ├── hooks/useElderlyMode.ts# 老人模式：localStorage + html.elderly
 ├── hooks/useViewRoute.ts  # 视图 ↔ URL hash 双向同步（含深链接/非法地址纠正）
@@ -59,6 +63,7 @@ playwright.config.ts       # E2E 配置
 - 样式只用 Tailwind 类名，不用 CSS Modules / styled-components。
 - 新增 i18n 文案在 `src/i18n.ts` 的 zh/en 两处同步添加，按功能分组（`common.`、`menu.`、`cart.`、`order.` 等）。
 - 新增 `localStorage` 持久化一律 `try/catch` 包裹，不可用时降级内存态；现有 key：`i18nextLng`、`elderly-mode`（`true`/`false`）。
+- 运行日志统一走 `src/lib/logger.ts`：关键业务操作记 `info`、被业务规则拒绝/降级等异常路径记 `warn`/`error`；只记排查所需的非敏感上下文（金额用数值、不记手机号/证件/token），敏感字段与字符串内手机号/凭证由 logger 自动脱敏。业务埋点集中在 `orderLogReducer.ts` 与路由/存储 hook，不在组件里散落 `console.*`；traceId 用 `lib/trace.ts` 串联一次到店履约。可用 `VITE_LOG_LEVEL`（或 Node 端 `LOG_LEVEL`）调级别。
 - 需要在 React 挂载前设置 html 属性/class 时，扩展 `index.html` 的内联脚本。
 - npm 源默认走 `https://registry.npmmirror.com`（见根目录与 `server/.npmrc`）。
 

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { routingLogger } from '@/lib/businessLog'
 import type { ViewName } from '@/types'
 
 // 主流程视图与 URL hash 的一一映射：home → welcome → menu → order → checkout。
@@ -46,8 +47,17 @@ export function useViewRoute(view: ViewName, { onNavigate, canView }: UseViewRou
   // hash → 视图
   useEffect(() => {
     const handler = () => {
-      const requested = hashToView(window.location.hash)
-      const target = requested && (!canView || canView(requested)) ? requested : 'home'
+      const rawHash = window.location.hash
+      const requested = hashToView(rawHash)
+      const reachable = requested ? (!canView || canView(requested)) : false
+      const target = requested && reachable ? requested : 'home'
+      if (!requested) {
+        // 异常路径：地址 hash 不是合法视图，纠正回 home
+        routingLogger.warn('route_invalid_hash_corrected', { rawHash, correctedTo: 'home' })
+      } else if (!reachable) {
+        // 异常路径：视图合法但当前不可达（如未绑桌进入点餐流程），纠正回 home
+        routingLogger.warn('route_unreachable_corrected', { from: view, requested, correctedTo: 'home' })
+      }
       if (target !== requested) {
         window.history.replaceState(null, '', viewToHash(target)) // 纠正非法/不可达地址
       }
